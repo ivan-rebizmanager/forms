@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Your Office Runs</title>
+<!--
+  Owner process sheet, phone version (2026-11-29, Q244 item 2; Ivan: "attractive, easy to read and fill").
+  Same content as owner-process-sheet_draft.md. Answers are never sent anywhere by the page itself:
+  "Send to Ivan" opens the owner's own email or text app with the answers filled in.
+  Personalize the link with ?b=Business%20Name . Set IVAN_PHONE below to show the text button.
+  Client-facing: plain words, no dashes, no AI talk.
+-->
+<style>
+:root{
+  --bg:#f6f2ea; --card:#ffffff; --ink:#1f2a24; --muted:#5d6b63; --line:#e3ddd1;
+  --accent:#2f6b4f; --accent-ink:#ffffff; --accent-soft:#e3efe8; --warn:#b5651d;
+  --s1:#e8efe9; --s2:#dcebd9; --s3:#f3e3b5; --s4:#f2c48f; --s5:#e98f6f;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151a17; --card:#1e2521; --ink:#eef2ef; --muted:#a3b0a8; --line:#2f3833;
+    --accent:#6fbf94; --accent-ink:#0f1a14; --accent-soft:#24362c;
+    --s1:#2a332e; --s2:#2e4034; --s3:#4d4423; --s4:#5a3f22; --s5:#5e3024;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151a17; --card:#1e2521; --ink:#eef2ef; --muted:#a3b0a8; --line:#2f3833;
+  --accent:#6fbf94; --accent-ink:#0f1a14; --accent-soft:#24362c;
+  --s1:#2a332e; --s2:#2e4034; --s3:#4d4423; --s4:#5a3f22; --s5:#5e3024;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 120px}
+header h1{font-size:1.6rem;line-height:1.2;margin:8px 0 6px}
+header p{color:var(--muted);margin:0 0 6px}
+.note{background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin:16px 0 8px;font-size:.95rem}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.progress small{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;transition:opacity .2s}
+.card.skipped{opacity:.55}
+.card.skipped .body{display:none}
+.card h2{font-size:1.15rem;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.skip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:6px 12px;font-size:.85rem;cursor:pointer;white-space:nowrap}
+.card.skipped .skip{color:var(--accent);border-color:var(--accent)}
+label.q{display:block;font-weight:600;margin:16px 0 8px;font-size:.98rem}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:9px 14px;font:inherit;font-size:.95rem;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 span{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale button{border:1px solid var(--line);border-radius:12px;padding:10px 0 8px;font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer;color:var(--ink);min-height:52px}
+.scale button:nth-child(1){background:var(--s1)} .scale button:nth-child(2){background:var(--s2)}
+.scale button:nth-child(3){background:var(--s3)} .scale button:nth-child(4){background:var(--s4)}
+.scale button:nth-child(5){background:var(--s5)}
+.scale button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}
+.scale-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-top:4px}
+.send{background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:18px 16px;margin-top:24px}
+.send h2{margin:0 0 6px;font-size:1.2rem}
+.send p{margin:0 0 14px;color:var(--muted)}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:12px;padding:15px;font:inherit;font-weight:700;cursor:pointer;margin-top:10px;text-decoration:none}
+.btn.main{background:var(--accent);color:var(--accent-ink)}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.done{display:none;color:var(--accent);font-weight:600;margin-top:10px;text-align:center}
+footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p id="biz">Before we sit down</p>
+    <h1>How your office runs today</h1>
+    <p>About 10 minutes. Short answers are fine. If a job doesn't apply to you, tap <b>Skip</b>.</p>
+    <div class="note">Anything private you write here gets deleted or put under a made-up name once I have it. Your answers save on this phone as you go, so you can stop and come back.</div>
+  </header>
+
+  <div class="progress"><div class="bar"><i id="bar"></i></div><small id="count">0 of 7 done</small></div>
+
+  <div id="jobs"></div>
+
+  <div class="card">
+    <h2>One more question</h2>
+    <label class="q" for="tried">Have you tried an app or a system for any of these and stopped using it? Which one, and why did you stop?</label>
+    <textarea id="tried" placeholder="For example: tried a scheduling app last year, crew wouldn't use it"></textarea>
+  </div>
+
+  <div class="send">
+    <h2>Send it to Ivan</h2>
+    <p>This opens your email with your answers already written in. Just press send.</p>
+    <a class="btn main" id="email" href="#">Send by email</a>
+    <a class="btn alt" id="sms" href="#" hidden>Send by text</a>
+    <button class="btn alt" id="copy" type="button">Copy my answers</button>
+    <div class="done" id="copied">Copied. Paste it in a message to Ivan.</div>
+  </div>
+
+  <footer>Ivan Soto · San Antonio</footer>
+</div>
+
+<script>
+const IVAN_EMAIL = "ivan@rebizmanager.com";
+const IVAN_PHONE = ""; // fill in (digits only) to show the "Send by text" button
+
+const JOBS = [
+  "Answering new calls and messages",
+  "Giving quotes",
+  "Scheduling jobs and sending crews",
+  "Sending invoices",
+  "Getting paid (chasing late payments)",
+  "Following up (after a quote, after a job, asking for reviews)",
+  "Anything else that eats your week"
+];
+const HOW = ["Paper", "Phone calls", "Texts", "Email", "An app"];
+const LONG = ["A few minutes", "About 15 min", "About 30 min", "An hour or more"];
+const KEY = "owner-process-sheet-v1";
+
+const params = new URLSearchParams(location.search);
+const bizName = (params.get("b") || "").trim();
+if (bizName) document.getElementById("biz").textContent = bizName + " · before we sit down";
+
+let state = { jobs: JOBS.map(() => ({ skip:false, who:"", how:[], app:"", times:"", long:"", bug:0, other:"" })), tried:"" };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.jobs && s.jobs.length === JOBS.length) state = s; } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} update(); }
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(){
+  const box = document.getElementById("jobs");
+  box.innerHTML = JOBS.map((name, i) => {
+    const j = state.jobs[i], last = i === JOBS.length - 1;
+    return `<section class="card${j.skip ? " skipped" : ""}" data-i="${i}">
+      <div class="top"><h2>${i+1}. ${esc(name)}</h2>
+        <button type="button" class="skip" data-act="skip">${j.skip ? "Skipped · undo" : "Skip"}</button></div>
+      <div class="body">
+        ${last ? `<label class="q">What is it?</label><input type="text" data-f="other" value="${esc(j.other)}" placeholder="For example: ordering materials">` : ""}
+        <label class="q">Who does it now?</label>
+        <input type="text" data-f="who" value="${esc(j.who)}" placeholder="Me, my partner, the office manager...">
+        <label class="q">How does it get done?</label>
+        <div class="chips">${HOW.map(h => `<button type="button" class="chip" data-act="how" data-v="${h}" aria-pressed="${j.how.includes(h)}">${h}</button>`).join("")}</div>
+        ${j.how.includes("An app") ? `<input type="text" data-f="app" value="${esc(j.app)}" placeholder="Which app?" style="margin-top:8px">` : ""}
+        <label class="q">How often, and how long each time?</label>
+        <div class="row2">
+          <div><span>Times a week</span><input type="number" inputmode="numeric" min="0" data-f="times" value="${esc(j.times)}" placeholder="0"></div>
+        </div>
+        <div class="row2" style="margin-top:10px"><div><span>Each time takes</span></div></div>
+        <div class="chips">${LONG.map(l => `<button type="button" class="chip" data-act="long" data-v="${l}" aria-pressed="${j.long === l}">${l}</button>`).join("")}</div>
+        <label class="q">How much does it bug you?</label>
+        <div class="scale">${[1,2,3,4,5].map(n => `<button type="button" data-act="bug" data-v="${n}" aria-pressed="${j.bug === n}">${n}</button>`).join("")}</div>
+        <div class="scale-ends"><span>Not at all</span><span>Drives me crazy</span></div>
+      </div></section>`;
+  }).join("");
+  document.getElementById("tried").value = state.tried;
+  update();
+}
+
+document.getElementById("jobs").addEventListener("click", e => {
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  const i = +b.closest(".card").dataset.i, j = state.jobs[i], v = b.dataset.v;
+  if (b.dataset.act === "skip") j.skip = !j.skip;
+  if (b.dataset.act === "how") j.how = j.how.includes(v) ? j.how.filter(x => x !== v) : [...j.how, v];
+  if (b.dataset.act === "long") j.long = j.long === v ? "" : v;
+  if (b.dataset.act === "bug") j.bug = j.bug === +v ? 0 : +v;
+  save(); render();
+});
+document.getElementById("jobs").addEventListener("input", e => {
+  const f = e.target.dataset.f; if (!f) return;
+  state.jobs[+e.target.closest(".card").dataset.i][f] = e.target.value; save();
+});
+document.getElementById("tried").addEventListener("input", e => { state.tried = e.target.value; save(); });
+
+function isDone(j){ return j.skip || (j.who || j.how.length || j.times || j.long || j.bug); }
+function update(){
+  const n = state.jobs.filter(isDone).length;
+  document.getElementById("bar").style.width = (n / JOBS.length * 100) + "%";
+  document.getElementById("count").textContent = n + " of " + JOBS.length + " done";
+  const body = summary();
+  const subj = "How the office runs" + (bizName ? ": " + bizName : "");
+  document.getElementById("email").href = "mailto:" + IVAN_EMAIL + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+  const sms = document.getElementById("sms");
+  if (IVAN_PHONE) { sms.hidden = false; sms.href = "sms:" + IVAN_PHONE + "?&body=" + encodeURIComponent(body); }
+}
+
+function summary(){
+  const out = ["How the office runs" + (bizName ? ": " + bizName : ""), ""];
+  JOBS.forEach((name, i) => {
+    const j = state.jobs[i];
+    const title = (i === JOBS.length - 1 && j.other) ? "Anything else: " + j.other : name;
+    if (j.skip) { out.push(title + ": doesn't apply"); return; }
+    if (!isDone(j)) { out.push(title + ": (left blank)"); return; }
+    out.push(title);
+    if (j.who) out.push("  Who: " + j.who);
+    if (j.how.length) out.push("  How: " + j.how.map(h => h === "An app" && j.app ? "An app (" + j.app + ")" : h).join(", "));
+    if (j.times || j.long) out.push("  How often: " + (j.times ? j.times + " times a week" : "") + (j.times && j.long ? ", " : "") + (j.long ? j.long.toLowerCase() + " each" : ""));
+    if (j.bug) out.push("  Bugs me: " + j.bug + " out of 5");
+  });
+  out.push("", "Tried and stopped using: " + (state.tried.trim() || "(left blank)"));
+  return out.join("\n");
+}
+
+document.getElementById("copy").addEventListener("click", async () => {
+  const text = summary();
+  try { await navigator.clipboard.writeText(text); }
+  catch(e) { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch(_) {} t.remove(); }
+  const d = document.getElementById("copied"); d.style.display = "block"; setTimeout(() => d.style.display = "none", 3000);
+});
+
+render();
+</script>
+</body>
+</html>
